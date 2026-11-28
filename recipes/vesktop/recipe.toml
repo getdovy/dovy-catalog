@@ -1,15 +1,15 @@
 name = "vesktop"
 description = "Discord client with Vencord; screen sharing with audio on Wayland"
 kind = "upstream-binary"
-version = "1.7.0"
+version = "1.7.2"
 maintainer = "hmwassim"
 debian = [13]
 # Electron needs ALSA; the vendor's Depends miss it.
 packages = ["libasound2t64"]
 
 [[source]]
-url = "https://github.com/Vencord/Vesktop/releases/download/v1.7.0/vesktop_1.7.0_amd64.deb"
-sha256 = "ddddd9b50d3075ff2e9f298605fe1a90aec7dc9804ae0bfeea1f55ab7928850d"
+url = "https://github.com/Vencord/Vesktop/releases/download/v1.7.2/vesktop_1.7.2_amd64.deb"
+sha256 = "a7cf16d453d26d3401350c27b8d34d8e35a0af68027df95139750b8b7c9e3df9"
 
 # Vendor postinst without its Ubuntu AppArmor profile. No setuid sandbox
 # helper: Debian allows user namespaces.
