@@ -1,7 +1,7 @@
 name = "protontricks"
 description = "Run winetricks in a Proton game's prefix"
 kind = "upstream-build"
-version = "1.15.1"
+version = "1.15.2"
 maintainer = "hmwassim"
 debian = [13]
 # winetricks is in contrib.
@@ -10,5 +10,5 @@ build-depends = ["python3-pip", "python3-setuptools", "python3-setuptools-scm", 
 packages = ["python3-vdf", "python3-pil", "winetricks", "yad"]
 
 [[source]]
-url = "https://github.com/Matoking/protontricks/archive/refs/tags/1.15.1.tar.gz"
-sha256 = "d9c9da9e608780a8cf0aa388ae482af4813ef7e2d975db2747041edd869a63bd"
+url = "https://github.com/Matoking/protontricks/archive/refs/tags/1.15.2.tar.gz"
+sha256 = "7a8f09f0bd6ebba93da7034c0d9def152f6d04b1bd193bf603d0183ac39434ba"
