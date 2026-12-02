@@ -1,10 +1,10 @@
 name = "fresh-editor"
 description = "Terminal text editor with mouse and menus"
 kind = "upstream-binary"
-version = "0.5.9"
+version = "0.5.10"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/sinelaw/fresh/releases/download/v0.5.9/fresh-editor_0.5.9-1_amd64.deb"
-sha256 = "4b8367344ba83befbce3233d16da2096cec54c388c6e1ffe5d4394bae46d7efe"
+url = "https://github.com/sinelaw/fresh/releases/download/v0.5.10/fresh-editor_0.5.10-1_amd64.deb"
+sha256 = "4b0933df8325e5eb9f93a67595d06f0f6b45c11e58a3eb05509a0f41bacc7228"
