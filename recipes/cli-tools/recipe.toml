@@ -6,7 +6,14 @@ revision = 2
 maintainer = "hmwassim"
 debian = [13]
 packages = ["ripgrep", "fd-find", "bat"]
-user-notes = '''
-grep -qxF 'command -v batcat >/dev/null && alias cat="batcat --style=plain --paging=never"' ~/.bashrc 2>/dev/null || echo 'command -v batcat >/dev/null && alias cat="batcat --style=plain --paging=never"' >> ~/.bashrc
-grep -qxF 'command -v batcat >/dev/null && alias cat="batcat --style=plain --paging=never"' ~/.zshrc 2>/dev/null || echo 'command -v batcat >/dev/null && alias cat="batcat --style=plain --paging=never"' >> ~/.zshrc
-mkdir -p ~/.config/fish; grep -qxF 'type -q batcat; and alias cat "batcat --style=plain --paging=never"' ~/.config/fish/config.fish 2>/dev/null || echo 'type -q batcat; and alias cat "batcat --style=plain --paging=never"' >> ~/.config/fish/config.fish'''
+
+[shell]
+bash = '''
+alias cat='batcat --style=plain --paging=never'
+'''
+zsh = '''
+alias cat='batcat --style=plain --paging=never'
+'''
+fish = '''
+alias cat 'batcat --style=plain --paging=never'
+'''

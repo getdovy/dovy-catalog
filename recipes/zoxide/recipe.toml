@@ -6,10 +6,11 @@ revision = 2
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["zoxide"]
-user-notes = '''
-grep -qxF 'command -v zoxide >/dev/null && eval "$(zoxide init bash)"' ~/.bashrc 2>/dev/null || echo 'command -v zoxide >/dev/null && eval "$(zoxide init bash)"' >> ~/.bashrc
-grep -qxF 'command -v zoxide >/dev/null && eval "$(zoxide init zsh)"' ~/.zshrc 2>/dev/null || echo 'command -v zoxide >/dev/null && eval "$(zoxide init zsh)"' >> ~/.zshrc
-mkdir -p ~/.config/fish; grep -qxF 'type -q zoxide; and zoxide init fish | source' ~/.config/fish/config.fish 2>/dev/null || echo 'type -q zoxide; and zoxide init fish | source' >> ~/.config/fish/config.fish'''
+
+[shell]
+bash = 'eval "$(zoxide init bash)"'
+zsh = 'eval "$(zoxide init zsh)"'
+fish = 'zoxide init fish | source'
 
 [[source]]
 url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide_0.11.0-1_amd64.deb"

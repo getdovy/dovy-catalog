@@ -5,10 +5,11 @@ version = "1.39.0"
 revision = 2
 maintainer = "hmwassim"
 debian = [13]
-user-notes = '''
-grep -qxF 'command -v fnm >/dev/null && eval "$(fnm env --use-on-cd --shell bash)"' ~/.bashrc 2>/dev/null || echo 'command -v fnm >/dev/null && eval "$(fnm env --use-on-cd --shell bash)"' >> ~/.bashrc
-grep -qxF 'command -v fnm >/dev/null && eval "$(fnm env --use-on-cd --shell zsh)"' ~/.zshrc 2>/dev/null || echo 'command -v fnm >/dev/null && eval "$(fnm env --use-on-cd --shell zsh)"' >> ~/.zshrc
-mkdir -p ~/.config/fish; grep -qxF 'type -q fnm; and fnm env --use-on-cd --shell fish | source' ~/.config/fish/config.fish 2>/dev/null || echo 'type -q fnm; and fnm env --use-on-cd --shell fish | source' >> ~/.config/fish/config.fish'''
+
+[shell]
+bash = 'eval "$(fnm env --use-on-cd --shell bash)"'
+zsh = 'eval "$(fnm env --use-on-cd --shell zsh)"'
+fish = 'fnm env --use-on-cd --shell fish | source'
 
 [[source]]
 url = "https://github.com/Schniz/fnm/releases/download/v1.39.0/fnm-linux.zip"

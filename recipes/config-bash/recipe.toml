@@ -6,11 +6,9 @@ revision = 4
 maintainer = "hmwassim"
 debian = [13]
 packages = ["bash-completion"]
-user-notes = "grep -qxF '[ -r /etc/dovy/bashrc.d/00-dovy.sh ] && . /etc/dovy/bashrc.d/00-dovy.sh' ~/.bashrc || echo '[ -r /etc/dovy/bashrc.d/00-dovy.sh ] && . /etc/dovy/bashrc.d/00-dovy.sh' >> ~/.bashrc"
 
-[[file]]
-path = "/etc/dovy/bashrc.d/00-dovy.sh"
-content = """
+[shell]
+bash = '''
 # History written after every command, so no terminal loses it.
 HISTSIZE=10000
 HISTFILESIZE=20000
@@ -19,4 +17,4 @@ shopt -s histappend
 PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 shopt -s checkwinsize
 case $- in *i*) bind 'set completion-ignore-case on' ;; esac
-"""
+'''
