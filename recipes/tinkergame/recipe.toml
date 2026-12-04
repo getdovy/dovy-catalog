@@ -1,7 +1,7 @@
 name = "tinkergame"
 description = "Per-game control panel for Steam games, successor to SteamTinkerLaunch"
 kind = "upstream-build"
-version = "0.2.0~beta.1"
+version = "0.2.0~beta.2"
 maintainer = "hmwassim"
 debian = [13]
 # YAD 7.2 or newer; Debian 13 has 0.40.
@@ -10,5 +10,5 @@ build-depends = ["make"]
 packages = ["bash", "git", "wget", "tar", "unzip", "jq", "xdotool", "xxd", "x11-xserver-utils", "x11-utils"]
 
 [[source]]
-url = "https://github.com/360900/tinkergame/archive/refs/tags/v0.2.0-beta.1.tar.gz"
-sha256 = "d75d3766a6c19fbdf90c8962af86799233c2528fcd16082aa1f57005ad6e0a91"
+url = "https://github.com/360900/tinkergame/archive/refs/tags/v0.2.0-beta.2.tar.gz"
+sha256 = "3f58a692d2ced75ef788137a5f5038ca2fb018e96ad67f7cf5abec1e970c7b8d"
