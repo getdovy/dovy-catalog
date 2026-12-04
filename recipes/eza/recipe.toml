@@ -2,9 +2,30 @@ name = "eza"
 description = "Modern replacement for ls"
 kind = "upstream-binary"
 version = "0.23.5"
+revision = 2
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["eza"]
+
+[shell]
+bash = '''
+alias ls="eza -al --icons --color=auto --group-directories-first"
+alias la="eza -a --icons --color=auto --group-directories-first"
+alias ll="eza -l --icons --color=auto --group-directories-first"
+alias lt="eza -aT --icons --color=auto --group-directories-first"
+'''
+zsh = '''
+alias ls="eza -al --icons --color=auto --group-directories-first"
+alias la="eza -a --icons --color=auto --group-directories-first"
+alias ll="eza -l --icons --color=auto --group-directories-first"
+alias lt="eza -aT --icons --color=auto --group-directories-first"
+'''
+fish = '''
+alias ls "eza -al --icons --color=auto --group-directories-first"
+alias la "eza -a --icons --color=auto --group-directories-first"
+alias ll "eza -l --icons --color=auto --group-directories-first"
+alias lt "eza -aT --icons --color=auto --group-directories-first"
+'''
 
 [[source]]
 url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_x86_64-unknown-linux-musl.tar.gz"

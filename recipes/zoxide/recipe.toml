@@ -2,9 +2,15 @@ name = "zoxide"
 description = "zoxide: a cd that learns frequently used folders"
 kind = "upstream-binary"
 version = "0.11.0"
+revision = 2
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["zoxide"]
+
+[shell]
+bash = 'eval "$(zoxide init bash)"'
+zsh = 'eval "$(zoxide init zsh)"'
+fish = 'zoxide init fish | source'
 
 [[source]]
 url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide_0.11.0-1_amd64.deb"

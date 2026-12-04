@@ -2,9 +2,14 @@ name = "fnm"
 description = "Fast Node Manager: per-user Node.js versions, switched per project"
 kind = "upstream-binary"
 version = "1.39.0"
+revision = 2
 maintainer = "hmwassim"
 debian = [13]
-user-notes = "grep -qxF 'command -v fnm >/dev/null && eval \"$(fnm env --use-on-cd --shell bash)\"' ~/.bashrc || echo 'command -v fnm >/dev/null && eval \"$(fnm env --use-on-cd --shell bash)\"' >> ~/.bashrc"
+
+[shell]
+bash = 'eval "$(fnm env --use-on-cd --shell bash)"'
+zsh = 'eval "$(fnm env --use-on-cd --shell zsh)"'
+fish = 'fnm env --use-on-cd --shell fish | source'
 
 [[source]]
 url = "https://github.com/Schniz/fnm/releases/download/v1.39.0/fnm-linux.zip"

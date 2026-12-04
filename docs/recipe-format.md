@@ -30,7 +30,8 @@ build. Unknown fields are an error.
 | `secure-boot` | string | no | `dkms` or `unsigned-kernel`: what it needs under Secure Boot; dovy explains, runs nothing |
 | `network` | string | no | why a build needs the network |
 | `successor` | string | no | the recipe that takes over from this one |
-| `user-notes` | string | no | per-user steps, one copy-and-paste command each |
+| `user-notes` | string | no | what each user still has to do by hand, one command per line, shown under Setup (e.g. joining a group); not for shell setup, which `shell` does |
+| `shell` | table | no | what an interactive shell runs to use the recipe's programs: `bash`, `zsh`, `fish`, each its own lines. Installed as files of the package (`/usr/share/dovy/shell/<shell>/<recipe>.<shell>`; fish: `/usr/share/fish/vendor_conf.d/dovy-<recipe>.fish`) and removed with it. Bash and zsh load them through one line in `~/.bashrc` or `~/.zshrc`, which dovy shows when it is missing; fish by itself. Needs dovy 1.3.0 |
 
 ## Per kind
 

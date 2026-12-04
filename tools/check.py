@@ -26,7 +26,9 @@ CAPABILITIES = {"i386", "components", "backports"}
 HARDWARE = {"nvidia-turing"}
 SCRIPTS = {"preinst", "postinst", "prerm", "postrm", "config", "templates"}
 COMMON = {"name", "description", "kind", "version", "revision", "maintainer", "debian", "requires",
-          "depends", "conflicts", "replaces", "hardware", "secure-boot", "network", "successor", "user-notes"}
+          "depends", "conflicts", "replaces", "hardware", "secure-boot", "network", "successor", "user-notes",
+          "shell"}
+SHELLS = {"bash", "zsh", "fish"}
 KINDS = {  # fields each kind may carry beyond COMMON
     "upstream-build": {"source", "build-depends", "packages", "scripts"},
     "upstream-binary": {"source", "install", "scripts", "file", "packages", "links"},
@@ -101,6 +103,11 @@ def recipe(name, r, has_build, problems):
     for n in r.get("packages", []) + r.get("build-depends", []) + r.get("replaces", []):
         if not PKG.match(n):
             bad(f"package {n!r}: an exact package name")
+    for k, val in r.get("shell", {}).items():
+        if k not in SHELLS:
+            bad(f"shell: unknown shell {k!r} ({', '.join(sorted(SHELLS))})")
+        elif not str(val).strip():
+            bad(f"shell: {k} is empty")
     for k, val in r.get("scripts", {}).items():
         if k not in SCRIPTS:
             bad(f"scripts: unknown script {k!r}")

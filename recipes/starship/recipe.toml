@@ -2,11 +2,24 @@ name = "starship"
 description = "Fast, customisable shell prompt"
 kind = "upstream-binary"
 version = "1.27.0"
-revision = 2
+revision = 3
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["starship"]
-user-notes = '''grep -qxF 'command -v starship >/dev/null && eval "$(starship init bash)"' ~/.bashrc || echo 'command -v starship >/dev/null && eval "$(starship init bash)"' >> ~/.bashrc'''
+
+[shell]
+bash = '''
+# Not on the Linux console: it cannot show starship's symbols.
+[ "$TERM" = linux ] || eval "$(starship init bash)"
+'''
+zsh = '''
+# Not on the Linux console: it cannot show starship's symbols.
+[[ $TERM == linux ]] || eval "$(starship init zsh)"
+'''
+fish = '''
+# Not on the Linux console: it cannot show starship's symbols.
+test "$TERM" = linux; or starship init fish | source
+'''
 
 [[source]]
 url = "https://github.com/starship/starship/releases/download/v1.27.0/starship-x86_64-unknown-linux-musl.tar.gz"

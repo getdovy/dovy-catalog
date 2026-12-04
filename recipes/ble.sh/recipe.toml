@@ -2,10 +2,13 @@ name = "ble.sh"
 description = "Line editor for Bash: syntax colours, suggestions"
 kind = "upstream-binary"
 version = "0.4.0~devel3"
+revision = 2
 maintainer = "hmwassim"
 debian = [13]
 packages = ["procps"]
-user-notes = "grep -qxF '[[ $- == *i* ]] && [ -f /usr/share/blesh/ble.sh ] && source /usr/share/blesh/ble.sh' ~/.bashrc || echo '[[ $- == *i* ]] && [ -f /usr/share/blesh/ble.sh ] && source /usr/share/blesh/ble.sh' >> ~/.bashrc"
+
+[shell]
+bash = 'source /usr/share/blesh/ble.sh'
 
 [[source]]
 url = "https://github.com/akinomyoga/ble.sh/releases/download/v0.4.0-devel3/ble-0.4.0-devel3.tar.xz"
