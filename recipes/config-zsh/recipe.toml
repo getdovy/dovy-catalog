@@ -1,0 +1,37 @@
+name = "config-zsh"
+description = "Zsh defaults: history, completion, suggestions and highlighting"
+kind = "setup"
+version = "1"
+maintainer = "hmwassim"
+debian = [13]
+packages = ["zsh", "zsh-autosuggestions", "zsh-syntax-highlighting"]
+user-notes = '''
+grep -qxF '[ -r /etc/dovy/zshrc.d/00-dovy.zsh ] && . /etc/dovy/zshrc.d/00-dovy.zsh' ~/.zshrc 2>/dev/null || echo '[ -r /etc/dovy/zshrc.d/00-dovy.zsh ] && . /etc/dovy/zshrc.d/00-dovy.zsh' >> ~/.zshrc'''
+
+# Debian's /etc/zsh/zshrc already starts completion (compinit) and binds
+# Home, End and the like; it sets no history.
+[[file]]
+path = "/etc/dovy/zshrc.d/00-dovy.zsh"
+content = """
+# History written after every command and shared between terminals.
+HISTFILE=${HISTFILE:-$HOME/.zsh_history}
+HISTSIZE=10000
+SAVEHIST=20000
+setopt INC_APPEND_HISTORY SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
+# Case-insensitive completion, picked from a menu.
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' menu select
+# Suggestions from history as you type; the right arrow takes one.
+[ -r /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && . /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Commands coloured as they are typed. It must come after everything else in
+# ~/.zshrc, tools' lines included, so it is loaded at the first prompt.
+if [ -r /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+	_dovy_highlighting() {
+		add-zsh-hook -d precmd _dovy_highlighting
+		unfunction _dovy_highlighting
+		. /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+	}
+	autoload -Uz add-zsh-hook
+	add-zsh-hook precmd _dovy_highlighting
+fi
+"""
