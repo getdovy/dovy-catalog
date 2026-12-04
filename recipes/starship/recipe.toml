@@ -2,11 +2,14 @@ name = "starship"
 description = "Fast, customisable shell prompt"
 kind = "upstream-binary"
 version = "1.27.0"
-revision = 2
+revision = 3
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["starship"]
-user-notes = '''grep -qxF 'command -v starship >/dev/null && eval "$(starship init bash)"' ~/.bashrc || echo 'command -v starship >/dev/null && eval "$(starship init bash)"' >> ~/.bashrc'''
+user-notes = '''
+grep -qxF 'command -v starship >/dev/null && eval "$(starship init bash)"' ~/.bashrc 2>/dev/null || echo 'command -v starship >/dev/null && eval "$(starship init bash)"' >> ~/.bashrc
+grep -qxF 'command -v starship >/dev/null && eval "$(starship init zsh)"' ~/.zshrc 2>/dev/null || echo 'command -v starship >/dev/null && eval "$(starship init zsh)"' >> ~/.zshrc
+mkdir -p ~/.config/fish; grep -qxF 'type -q starship; and starship init fish | source' ~/.config/fish/config.fish 2>/dev/null || echo 'type -q starship; and starship init fish | source' >> ~/.config/fish/config.fish'''
 
 [[source]]
 url = "https://github.com/starship/starship/releases/download/v1.27.0/starship-x86_64-unknown-linux-musl.tar.gz"

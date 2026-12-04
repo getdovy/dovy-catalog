@@ -2,9 +2,14 @@ name = "eza"
 description = "Modern replacement for ls"
 kind = "upstream-binary"
 version = "0.23.5"
+revision = 2
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["eza"]
+user-notes = '''
+grep -qxF 'command -v eza >/dev/null && alias ls="eza -al --icons --color=auto --group-directories-first" la="eza -a --icons --color=auto --group-directories-first" ll="eza -l --icons --color=auto --group-directories-first" lt="eza -aT --icons --color=auto --group-directories-first"' ~/.bashrc 2>/dev/null || echo 'command -v eza >/dev/null && alias ls="eza -al --icons --color=auto --group-directories-first" la="eza -a --icons --color=auto --group-directories-first" ll="eza -l --icons --color=auto --group-directories-first" lt="eza -aT --icons --color=auto --group-directories-first"' >> ~/.bashrc
+grep -qxF 'command -v eza >/dev/null && alias ls="eza -al --icons --color=auto --group-directories-first" la="eza -a --icons --color=auto --group-directories-first" ll="eza -l --icons --color=auto --group-directories-first" lt="eza -aT --icons --color=auto --group-directories-first"' ~/.zshrc 2>/dev/null || echo 'command -v eza >/dev/null && alias ls="eza -al --icons --color=auto --group-directories-first" la="eza -a --icons --color=auto --group-directories-first" ll="eza -l --icons --color=auto --group-directories-first" lt="eza -aT --icons --color=auto --group-directories-first"' >> ~/.zshrc
+mkdir -p ~/.config/fish; grep -qxF 'type -q eza; and alias ls "eza -al --icons --color=auto --group-directories-first"; and alias la "eza -a --icons --color=auto --group-directories-first"; and alias ll "eza -l --icons --color=auto --group-directories-first"; and alias lt "eza -aT --icons --color=auto --group-directories-first"' ~/.config/fish/config.fish 2>/dev/null || echo 'type -q eza; and alias ls "eza -al --icons --color=auto --group-directories-first"; and alias la "eza -a --icons --color=auto --group-directories-first"; and alias ll "eza -l --icons --color=auto --group-directories-first"; and alias lt "eza -aT --icons --color=auto --group-directories-first"' >> ~/.config/fish/config.fish'''
 
 [[source]]
 url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_x86_64-unknown-linux-musl.tar.gz"
