@@ -1,12 +1,15 @@
 name = "btop"
 description = "Resource monitor"
-kind = "testing-rebuild"
-version = "1.4.7"
+kind = "upstream-build"
+# Built from upstream's source: Debian testing's 1.4.8 needs debhelper
+# compat 14, which Debian 13 has only in backports. Upstream's static
+# binaries have no NVIDIA or AMD GPU monitoring; this build has it.
+version = "1.4.8"
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["btop"]
-source-package = "btop"
+build-depends = ["lowdown"]
 
 [[source]]
-url = "https://deb.debian.org/debian/pool/main/b/btop/btop_1.4.7-1.dsc"
-sha256 = "652ba17beb2e92f83d66dd49b00fbc1adc66f08b2bea07c0b93a5c890d913cb0"
+url = "https://github.com/aristocratos/btop/archive/refs/tags/v1.4.8.tar.gz"
+sha256 = "67e07c21b770a6d884c5e50ba1d2cfc90732ea57459367d8732ec7ecbeb3be5f"
