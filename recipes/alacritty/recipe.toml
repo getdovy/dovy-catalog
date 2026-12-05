@@ -1,0 +1,16 @@
+name = "alacritty"
+description = "Fast, GPU-accelerated terminal emulator"
+kind = "upstream-build"
+version = "0.17.0"
+maintainer = "hmwassim"
+debian = [13]
+replaces = ["alacritty"]
+network = "cargo downloads the crates Cargo.lock pins, each checked against its checksum (--locked)"
+build-depends = ["cargo", "rustc", "cmake", "g++", "pkgconf", "libfontconfig-dev", "libfreetype-dev", "libxcb-xfixes0-dev", "libxkbcommon-dev", "python3", "scdoc"]
+# Wayland and the X11 keyboard are loaded at run time, so no build links
+# them; terminfo comes from ncurses-term, as Debian's alacritty has it.
+packages = ["libfontconfig1", "libfreetype6", "libwayland-client0", "libwayland-egl1", "libxkbcommon-x11-0", "ncurses-term"]
+
+[[source]]
+url = "https://github.com/alacritty/alacritty/archive/refs/tags/v0.17.0.tar.gz"
+sha256 = "38d6527d346cda5c6049332a1f3338a89ea66cd7981b54d4c3ce801b392496f8"
