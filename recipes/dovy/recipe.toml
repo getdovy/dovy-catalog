@@ -1,12 +1,12 @@
 name = "dovy"
 description = "Installs software Debian stable lacks, from signed recipes"
 kind = "upstream-binary"
-version = "1.3.0"
+version = "1.3.1"
 maintainer = "hmwassim"
 debian = [13]
 
 # Only fields dovy 1.0.0 knows: every dovy must be able to read the recipe
 # that upgrades it.
 [[source]]
-url = "https://github.com/getdovy/dovy/releases/download/v1.3.0/dovy_1.3.0_amd64.deb"
-sha256 = "fd724dc07c47243b3d4348d2de274f5dc77bf096b851dd090f5ce1de0d92c23c"
+url = "https://github.com/getdovy/dovy/releases/download/v1.3.1/dovy_1.3.1_amd64.deb"
+sha256 = "51342d056271bd350984db8a1d5fca811c0868c067e3e8245c325506178869f3"
