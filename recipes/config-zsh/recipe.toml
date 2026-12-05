@@ -2,12 +2,14 @@ name = "config-zsh"
 description = "Zsh defaults: history, completion, suggestions and highlighting"
 kind = "setup"
 version = "1"
+revision = 2
 maintainer = "hmwassim"
 debian = [13]
 packages = ["zsh", "zsh-autosuggestions", "zsh-syntax-highlighting"]
 
-# Debian's /etc/zsh/zshrc already starts completion (compinit) and binds
-# Home, End and the like; it sets no history.
+# Debian's /etc/zsh/zshrc binds Home, End and the like; it sets no history,
+# and starts completion (compinit) only on Ubuntu, so it is started here.
+# Parts load in name order: the ones after this (fzf, zoxide) find it.
 
 [shell]
 zsh = '''
@@ -16,9 +18,14 @@ HISTFILE=${HISTFILE:-$HOME/.zsh_history}
 HISTSIZE=10000
 SAVEHIST=20000
 setopt INC_APPEND_HISTORY SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
-# Case-insensitive completion, picked from a menu.
+# Completion for commands and their options, case-insensitive, picked from
+# a menu. Its cache goes in ~/.cache, not the home folder; -i skips files
+# other users could have changed instead of asking.
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*' menu select
+autoload -Uz compinit
+mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+compinit -i -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-$ZSH_VERSION"
 # Suggestions from history as you type; the right arrow takes one.
 [ -r /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && . /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 # Commands coloured as they are typed. It must come after everything else in
