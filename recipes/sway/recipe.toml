@@ -1,0 +1,69 @@
+name = "sway"
+description = "Tiling Wayland compositor, i3-compatible"
+kind = "upstream-build"
+# Debian testing's sway 1.12, with Debian's patches and session files,
+# built for Debian 13. It needs wlroots 0.20, and wlroots 0.20 needs
+# libdrm, pixman, wayland and xkbcommon newer than Debian 13's: build.sh
+# links them into sway, at Debian testing's versions. Nothing of theirs is
+# installed; the rest of the system keeps Debian's own.
+version = "1.12"
+maintainer = "hmwassim"
+debian = [13]
+replaces = ["sway"]
+# Both are /usr/bin/sway: one or the other.
+conflicts = ["swayfx"]
+build-depends = [
+	"meson", "ninja-build", "pkgconf", "bison", "scdoc", "glslang-tools", "hwdata", "xwayland",
+	"libffi-dev", "libexpat1-dev", "libcap-dev", "libdisplay-info-dev", "libegl-dev", "libgbm-dev",
+	"libgles-dev", "libinput-dev", "liblcms2-dev", "libliftoff-dev", "libpng-dev", "libseat-dev",
+	"libudev-dev", "libvulkan-dev", "libx11-xcb-dev", "libxcb1-dev", "libxcb-composite0-dev",
+	"libxcb-dri3-dev", "libxcb-errors-dev", "libxcb-ewmh-dev", "libxcb-icccm4-dev", "libxcb-image0-dev",
+	"libxcb-present-dev", "libxcb-render-util0-dev", "libxcb-render0-dev", "libxcb-res0-dev",
+	"libxcb-shm0-dev", "libxcb-xfixes0-dev", "libxcb-xinput-dev", "libcairo2-dev", "libevdev-dev",
+	"libgdk-pixbuf-2.0-dev", "libjson-c-dev", "libpango1.0-dev", "libpcre2-dev", "libsystemd-dev",
+]
+# Debian's sway depends on the first two; xkb-data holds the keymaps the
+# built-in xkbcommon reads. foot and wmenu are the default config's
+# terminal and launcher, Xwayland runs X11 apps, polkitd answers apps
+# asking for permission: Debian recommends them.
+# Then the libraries sway links, from Debian 13.
+packages = [
+	"libgl1-mesa-dri", "swaybg", "xkb-data", "foot", "wmenu", "xwayland", "polkitd",
+	"libdisplay-info2", "libegl1", "libevdev2", "libgles2", "libinput10", "libseat1",
+	"libxcb-composite0", "libxcb-errors0", "libxcb-ewmh2", "libxcb-icccm4", "libxcb-render-util0",
+	"libxcb-res0", "libxcb-xinput0",
+]
+
+[[source]]
+url = "https://github.com/swaywm/sway/releases/download/1.12/sway-1.12.tar.gz"
+sha256 = "a7b1becc217433c11c6284d36bcea0687b87b77b0ed26a384565292ec321f2b1"
+
+# Debian's packaging of sway 1.12-2, kept by snapshot.debian.org.
+[[source]]
+url = "https://snapshot.debian.org/archive/debian/20261114T144101Z/pool/main/s/sway/sway_1.12-2.debian.tar.xz"
+sha256 = "66bc006ed6f326dcd71295c8472bc9791c227d2dc6452cfbd76d18558e70959d"
+
+# The rest is built into sway. Each is the same as Debian testing's orig tarball.
+[[source]]
+url = "https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/0.20.2/downloads/wlroots-0.20.2.tar.gz"
+sha256 = "80c567d2ed4efb2cfa6b077f22c7a710d9c78ba4e185a75e8694001114af0733"
+
+[[source]]
+url = "https://dri.freedesktop.org/libdrm/libdrm-2.4.134.tar.xz"
+sha256 = "ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95"
+
+[[source]]
+url = "https://cairographics.org/releases/pixman-0.46.4.tar.gz"
+sha256 = "d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c"
+
+[[source]]
+url = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz"
+sha256 = "64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3"
+
+[[source]]
+url = "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.50/downloads/wayland-protocols-1.50.tar.xz"
+sha256 = "4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5"
+
+[[source]]
+url = "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.1.tar.gz"
+sha256 = "aeb951964c2f7ecc08174cb5517962d157595e9e3f38fc4a130b91dc2f9fec18"
