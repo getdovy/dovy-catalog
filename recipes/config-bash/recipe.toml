@@ -2,7 +2,7 @@ name = "config-bash"
 description = "Bash defaults: history and completion"
 kind = "setup"
 version = "1"
-revision = 4
+revision = 5
 maintainer = "hmwassim"
 debian = [13]
 packages = ["bash-completion"]
@@ -18,3 +18,26 @@ PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 shopt -s checkwinsize
 case $- in *i*) bind 'set completion-ignore-case on' ;; esac
 '''
+
+# Revision 3 and earlier shipped /etc/dovy/bashrc.d/00-dovy.sh, a conffile,
+# which dpkg keeps after an upgrade drops it: removed now if unedited (an
+# edited one is kept as .dpkg-bak), including on machines already at 4.
+[scripts]
+preinst = """
+#!/bin/sh
+set -e
+dpkg-maintscript-helper rm_conffile /etc/dovy/bashrc.d/00-dovy.sh 1-5~dovy13~ -- "$@"
+"""
+postinst = """
+#!/bin/sh
+set -e
+dpkg-maintscript-helper rm_conffile /etc/dovy/bashrc.d/00-dovy.sh 1-5~dovy13~ -- "$@"
+if [ "$1" = configure ]; then
+	rmdir --ignore-fail-on-non-empty /etc/dovy/bashrc.d 2>/dev/null || true
+fi
+"""
+postrm = """
+#!/bin/sh
+set -e
+dpkg-maintscript-helper rm_conffile /etc/dovy/bashrc.d/00-dovy.sh 1-5~dovy13~ -- "$@"
+"""
