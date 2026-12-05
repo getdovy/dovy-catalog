@@ -8,6 +8,7 @@ kind = "upstream-build"
 # builds scenefx, wlroots 0.20 and the libraries they need newer than
 # Debian 13's into swayfx: nothing of theirs is installed.
 version = "0.6.1"
+revision = 2
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["sway"]

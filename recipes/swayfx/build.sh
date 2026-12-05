@@ -4,6 +4,10 @@ cd swayfx-0.6.1
 while read -r p; do patch -p1 <"../debian/patches/$p"; done <../debian/patches/series
 # The login screen tells it apart from sway.
 sed -i 's/^Name=Sway$/Name=SwayFX/' sway.desktop
+# swayfx 0.6 moved the default mod key to Alt; back to the logo key, as in
+# sway and Debian, so switching between the two keeps every key binding.
+grep -qx 'set \$mod Mod1' config.in
+sed -i 's/^set \$mod Mod1$/set $mod Mod4/' config.in
 # sway's common code takes only wayland-client's flags; a built-in
 # wayland-client also needs its headers, made during the build.
 sed -i 's/partial_dependency(compile_args: true)/partial_dependency(compile_args: true, includes: true, sources: true)/' common/meson.build
@@ -14,6 +18,12 @@ grep -rlw expand_path common include sway swaybar swaynag | xargs sed -i 's/\bex
 # the names clash, so its copies get their own.
 (cd ../scenefx-0.5 && sed -i 's/\boutput_pending_\(resolution\|image_description\)\b/fx_&/g' \
 	types/output/output.c types/scene/wlr_scene.c include/types/wlr_output.h)
+# NVIDIA's GLES2 does not announce high-precision floats, so scenefx's
+# shaders fall back to medium, too coarse for positions past 1024 pixels:
+# rounded corners come out in steps. Its drivers do support them.
+(cd ../scenefx-0.5/render/fx_renderer/shaders && \
+	perl -0pi -e 's/#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif/precision highp float;/g' *.frag && \
+	! grep -l GL_FRAGMENT_PRECISION_HIGH *.frag)
 # scenefx 0.5, wlroots 0.20 and the libraries they need newer than
 # Debian 13's, built into swayfx: nothing of theirs is installed, the
 # system keeps its own.
