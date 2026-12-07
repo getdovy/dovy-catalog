@@ -1,10 +1,10 @@
 name = "k9s"
 description = "Terminal UI for Kubernetes clusters"
 kind = "upstream-binary"
-version = "0.51.0"
+version = "0.60.0"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_linux_amd64.deb"
-sha256 = "56b539a509eb2d6357cf4f575ed38c089f0e4880c95f79a70196b54f14954908"
+url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_linux_amd64.deb"
+sha256 = "f597c9a94fbf76b299f468c407dfd9bb873942054197adac36f03fa9d791930a"
