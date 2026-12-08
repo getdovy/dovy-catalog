@@ -1,0 +1,24 @@
+name = "hyprland"
+description = "Hyprland, a dynamic tiling Wayland compositor, from Debian backports"
+kind = "setup"
+version = "1"
+maintainer = "hmwassim"
+debian = [13]
+backports = true
+packages = [
+  "libxkbcommon0",
+  "libxkbcommon-x11-0",
+  "libxkbregistry0",
+  "hyprland",
+  "xdg-desktop-portal-hyprland",
+  "hyprlock",
+  "hypridle",
+  "hyprpaper",
+  "hyprpolkitagent",
+  "hyprland-guiutils",
+  "hyprlauncher",
+  "hyprsunset",
+  "hyprpicker",
+  "hyprshutdown",
+  "uwsm",
+]
