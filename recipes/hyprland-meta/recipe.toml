@@ -1,0 +1,17 @@
+name = "hyprland-meta"
+description = "Hyprland desktop: bar, notifications, file manager, terminal and everyday apps"
+kind = "bundle"
+version = "1"
+maintainer = "hmwassim"
+debian = [13]
+members = ["hyprland", "kitty", "fonts-noto", "fonts-nerd-symbols", "config-pipewire"]
+packages = [
+  "seatd",
+  "waybar", "mako-notifier", "swayosd", "wl-clipboard", "cliphist", "grim", "slurp", "swappy",
+  "wf-recorder", "xdg-desktop-portal-gtk", "qt6-wayland", "qtwayland5", "brightnessctl", "playerctl",
+  "udiskie", "network-manager-applet", "nm-connection-editor", "blueman", "pavucontrol",
+  "xdg-user-dirs", "gnome-keyring", "libpam-gnome-keyring",
+  "nwg-look", "qt5ct", "qt6ct", "qt-style-kvantum", "qt5-style-kvantum", "qt6-style-kvantum",
+  "thunar", "thunar-archive-plugin", "xarchiver", "tumbler", "gvfs-backends", "xfce4-helpers",
+  "mousepad", "imv", "zathura", "zathura-pdf-poppler", "mpv",
+]
