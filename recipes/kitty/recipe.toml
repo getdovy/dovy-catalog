@@ -3,6 +3,7 @@ description = "GPU-based terminal emulator"
 kind = "upstream-binary"
 version = "0.51.1"
 maintainer = "hmwassim"
+revision = 2
 debian = [13]
 replaces = ["kitty"]
 packages = ["libdbus-1-3", "libfontconfig1", "libx11-6", "libx11-xcb1", "libxcb-xkb1", "libxcursor1"]
@@ -20,3 +21,21 @@ sha256 = "d309be978f017dbdcccae175d281092fefe7c8bc64478fa620581604ab0b53c0"
 [links]
 "/usr/bin/kitten" = "/usr/lib/kitty/bin/kitten"
 "/usr/bin/kitty" = "/usr/lib/kitty/bin/kitty"
+
+# As Debian's kitty does: the system's terminal (x-terminal-emulator), which
+# file managers open; at Debian's priority.
+[scripts]
+postinst = """
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+	update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /usr/bin/kitty 20
+fi
+"""
+prerm = """
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+	update-alternatives --remove x-terminal-emulator /usr/bin/kitty
+fi
+"""
