@@ -1,0 +1,20 @@
+name = "waybar"
+description = "Highly customizable Wayland bar for wlroots-based and Hyprland compositors"
+kind = "testing-rebuild"
+version = "0.16.0"
+maintainer = "hmwassim"
+debian = [13]
+replaces = ["waybar"]
+source-package = "waybar"
+packages = [
+	"libatkmm-1.6-1v5", "libcairomm-1.0-1v5", "libdbusmenu-glib4", "libdbusmenu-gtk3-4", "libevdev2",
+	"libfmt10", "libglibmm-2.4-1t64", "libgps30t64", "libgtk-3-0t64", "libgtk-layer-shell0",
+	"libgtkmm-3.0-1t64", "libinput10", "libjack-jackd2-0", "libjsoncpp26", "libmpdclient2t64",
+	"libnl-3-200", "libnl-genl-3-200", "libpangomm-1.4-1v5", "libpipewire-0.3-0t64", "libplayerctl2",
+	"libpulse0", "libsigc++-2.0-0v5", "libsndio7.0", "libspdlog1.15", "libupower-glib3",
+	"libwireplumber-0.5-0", "libxkbregistry0",
+]
+
+[[source]]
+url = "https://snapshot.debian.org/archive/debian/20261126T203656Z/pool/main/w/waybar/waybar_0.16.0-1.dsc"
+sha256 = "7b5c08be1408e6663a6f100fdd84b8ee58ecc2f7aa3b2352f3024f5fe6b396ff"
