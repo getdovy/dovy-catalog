@@ -1,14 +1,14 @@
 name = "atuin"
 description = "Shell history in a searchable database"
 kind = "upstream-binary"
-version = "18.26.0"
+version = "18.28.0"
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["atuin"]
 
 [[source]]
-url = "https://github.com/atuinsh/atuin/releases/download/v18.26.0/atuin-x86_64-unknown-linux-musl.tar.gz"
-sha256 = "3a5dfc6c8d627c3e21721c68f4705c6c50c579b6df5ca7c833d22b72a0e41c1f"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.28.0/atuin-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "f497f5c9af88c45f2015683330d292939ede572283f86b11bf97102d221e0119"
 
 [install]
 "/usr/bin/atuin" = "atuin-x86_64-unknown-linux-musl/atuin"
