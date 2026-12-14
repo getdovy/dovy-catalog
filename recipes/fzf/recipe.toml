@@ -1,8 +1,7 @@
 name = "fzf"
 description = "Command-line fuzzy finder"
 kind = "upstream-binary"
-version = "0.75.0"
-revision = 3
+version = "0.76.0"
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["fzf"]
@@ -13,8 +12,8 @@ zsh = 'eval "$(fzf --zsh)"'
 fish = 'fzf --fish | source'
 
 [[source]]
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz"
-sha256 = "0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
+sha256 = "7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
 
 [install]
 "/usr/bin/fzf" = "fzf"
