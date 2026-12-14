@@ -1,13 +1,13 @@
 name = "workmux"
 description = "Git worktrees with tmux windows"
 kind = "upstream-binary"
-version = "0.1.287"
+version = "0.1.288"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/raine/workmux/releases/download/v0.1.287/workmux-linux-amd64.tar.gz"
-sha256 = "75905df5cbf22213d61550fc1802dec7f836c5c04fea2db5a7e2d5a8851e4ba2"
+url = "https://github.com/raine/workmux/releases/download/v0.1.288/workmux-linux-amd64.tar.gz"
+sha256 = "d28596df61c47156c9d0c3a4aff24a0ae6da47e3865be6ba708435ab844b67a2"
 
 [install]
 "/usr/bin/workmux" = "workmux"
