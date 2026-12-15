@@ -1,13 +1,13 @@
 name = "discord"
 description = "Discord chat, from Discord's .deb"
 kind = "upstream-binary"
-version = "1.0.172"
+version = "1.0.174"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://dl.discordapp.net/apps/linux/1.0.172/discord-1.0.172.deb"
-sha256 = "a46c23b7a1710bdbdc0afb4f9529835459e3daaf24cdc77a695502c0e45511eb"
+url = "https://dl.discordapp.net/apps/linux/1.0.174/discord-1.0.174.deb"
+sha256 = "be1690ce059aad06d765b3bbef77d45697e028a99cb0f77fbffce431cb129e90"
 
 # Vendor postinst without deleting caches in every home folder.
 [scripts]
