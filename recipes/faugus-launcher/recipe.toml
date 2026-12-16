@@ -1,10 +1,10 @@
 name = "faugus-launcher"
 description = "Simple launcher for Windows games through umu and Proton"
 kind = "upstream-binary"
-version = "2.6.4"
+version = "2.6.5"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/Faugus/faugus-launcher/releases/download/2.6.4/faugus-launcher_2.6.4-1_all.deb"
-sha256 = "48516003526fdd1987619477a5b994232ab553b0f2c5530ac256c892dc61f3ba"
+url = "https://github.com/Faugus/faugus-launcher/releases/download/2.6.5/faugus-launcher_2.6.5-1_all.deb"
+sha256 = "0d8e633ab7c6681966790ec3beda15c5d6925ce6dc44e03475c7625d569b663e"

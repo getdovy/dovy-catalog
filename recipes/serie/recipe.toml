@@ -1,13 +1,13 @@
 name = "serie"
 description = "Git commit graph in the terminal"
 kind = "upstream-binary"
-version = "0.11.2"
+version = "0.11.3"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/lusingander/serie/releases/download/v0.11.2/serie-0.11.2-x86_64-unknown-linux-musl.tar.gz"
-sha256 = "85dd776a6c2d1d1675ab270d6cdf1cbfd885b86c30c8f01147d9b6df62b181b1"
+url = "https://github.com/lusingander/serie/releases/download/v0.11.3/serie-0.11.3-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "fa2dc52e88239e4c83d28e1fecd6f76f04dcf0357395887bbba59bfbea03250e"
 
 [install]
 "/usr/bin/serie" = "serie"
