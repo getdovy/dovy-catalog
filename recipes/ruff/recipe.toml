@@ -1,13 +1,13 @@
 name = "ruff"
 description = "Python linter and formatter"
 kind = "upstream-binary"
-version = "0.17.7"
+version = "0.17.8"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-unknown-linux-musl.tar.gz"
-sha256 = "f1be1196d663ca7cb4809fdb9fa1739987e6b4bde5a34b3b699d489199cdc212"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "fdd7fac9ac7658db5c045c6683438e08e3f524f9bad68ed7e898b96e3915b96e"
 
 [install]
 "/usr/bin/ruff" = "ruff-x86_64-unknown-linux-musl/ruff"

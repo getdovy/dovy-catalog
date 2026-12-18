@@ -1,11 +1,11 @@
 name = "fastfetch"
 description = "System information for the terminal"
 kind = "upstream-binary"
-version = "2.72.0"
+version = "2.73.0"
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["fastfetch"]
 
 [[source]]
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-linux-amd64.deb"
-sha256 = "ed2680d98c2cf32e4f923c957ae5f825077b6e92f45c124d3447d4173086b6ce"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.0/fastfetch-linux-amd64.deb"
+sha256 = "fdda4908a634fcbd45e038a609b92dddda4929a3117ed4ea5bc6f472a5adaf92"

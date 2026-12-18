@@ -1,13 +1,13 @@
 name = "forgejo"
 description = "Self-hosted Git forge"
 kind = "upstream-binary"
-version = "17.0.3"
+version = "17.0.4"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-amd64"
-sha256 = "f9188d197d6ec5100165100a12ba71612e86f3dba772ad99eebc897c439fe79a"
+url = "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.4/forgejo-17.0.4-linux-amd64"
+sha256 = "729c637657b305cc8ad60feadeef1f9774cfee07399a6c3299558033d1e7249e"
 
 [install]
-"/usr/bin/forgejo" = "forgejo-17.0.3-linux-amd64"
+"/usr/bin/forgejo" = "forgejo-17.0.4-linux-amd64"
