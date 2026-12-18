@@ -1,13 +1,13 @@
 name = "helium-bin"
 description = "Helium browser, from Helium's .deb"
 kind = "upstream-binary"
-version = "0.23.1.1"
+version = "0.23.4.1"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/imputnet/helium-linux/releases/download/0.23.1.1/helium-bin_0.23.1.1-1_amd64.deb"
-sha256 = "62c58cb4a6216d7cdd80d71b293fc5decb091c592716fc09f2843fb3edfd646f"
+url = "https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-bin_0.23.4.1-1_amd64.deb"
+sha256 = "ef912320c6db0b86cdf8911051295872093f9dd3875edcce5c8b93799c95da4d"
 
 # Helium's scripts chown files already root's, refresh caches Debian's
 # triggers refresh, and install an AppArmor profile Debian does not need.
