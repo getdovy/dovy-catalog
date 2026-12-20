@@ -2,6 +2,7 @@ name = "protonup-qt"
 description = "ProtonUp-Qt: GE-Proton and compatibility tool manager (Qt, for KDE)"
 kind = "upstream-build"
 version = "2.16.0"
+revision = 2
 maintainer = "hmwassim"
 debian = [13]
 build-depends = ["python3-pip", "python3-setuptools", "python3-wheel"]

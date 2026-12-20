@@ -2,7 +2,7 @@ name = "fonts-noto"
 description = "Noto fonts for most scripts and emoji, with metric-compatible fonts"
 kind = "setup"
 version = "1"
-revision = 3
+revision = 4
 maintainer = "hmwassim"
 debian = [13]
 packages = ["fonts-noto-core", "fonts-noto-ui-core", "fonts-noto-cjk", "fonts-noto-color-emoji", "fonts-croscore", "fonts-crosextra-carlito", "fonts-crosextra-caladea", "fonts-liberation2", "fonts-inter", "fonts-vazirmatn-variable"]
@@ -103,6 +103,20 @@ content = """
   <alias binding="same"><family>Noto Serif</family><accept><family>Vazirmatn</family></accept></alias>
   <alias binding="same"><family>Adwaita Sans</family><accept><family>Vazirmatn</family></accept></alias>
   <alias binding="same"><family>Cantarell</family><accept><family>Vazirmatn</family></accept></alias>
+
+  <!-- Arabic is joined up, so no monospaced Arabic reads well: a request
+       for Arabic letters drops "monospaced", and the monospace fonts (a
+       terminal's, a code font) reach Vazirmatn before DejaVu Sans Mono.
+       Their Latin text stays monospaced. -->
+  <match target="pattern">
+    <test name="lang" compare="contains"><string>ar</string></test>
+    <edit name="spacing" mode="delete"/>
+  </match>
+  <match target="pattern">
+    <test name="lang" compare="contains"><string>ar</string></test>
+    <test qual="any" name="family"><string>monospace</string></test>
+    <edit name="family" mode="prepend" binding="strong"><string>Vazirmatn</string></edit>
+  </match>
 
   <match target="pattern">
     <test name="family"><string>emoji</string></test>
