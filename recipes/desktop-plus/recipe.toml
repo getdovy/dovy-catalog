@@ -1,15 +1,15 @@
 name = "desktop-plus"
 description = "Desktop Plus, a GitHub Desktop fork with features for power users"
 kind = "upstream-binary"
-version = "4.0.0.0"
+version = "4.0.2.0"
 maintainer = "hmwassim"
 debian = [13]
 # Electron needs ALSA; the vendor's Depends miss it.
 packages = ["libasound2t64"]
 
 [[source]]
-url = "https://github.com/desktop-plus/desktop-plus/releases/download/v4.0.0.0/DesktopPlus-v4.0.0.0-linux-x86_64.deb"
-sha256 = "157430e8cc09f078e8fd822cd103f98bea2592d9ff5774076bce38ad151ab3d1"
+url = "https://github.com/desktop-plus/desktop-plus/releases/download/v4.0.2.0/DesktopPlus-v4.0.2.0-linux-x86_64.deb"
+sha256 = "9e5250a62ec0b1432b5e49e8a6278b7b3938e9603018980e7fa04bf639a750ff"
 
 # The vendor's postrm drops the /usr/bin links on every upgrade; these keep
 # them until removal. No setuid sandbox helper: Debian allows user namespaces.
