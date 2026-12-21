@@ -1,13 +1,13 @@
 name = "rumdl"
 description = "Markdown linter and formatter"
 kind = "upstream-binary"
-version = "0.4.2"
+version = "0.4.3"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-unknown-linux-musl.tar.gz"
-sha256 = "0e095a6c1f26f59fb9afbd5e330ace2fb6a389f8b04faa808d562d02bd95ea35"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "e414f025a8577a63c4b635ecce610a40a28f3de7dc6a378f6ee08af5ae321431"
 
 [install]
 "/usr/bin/rumdl" = "rumdl"
