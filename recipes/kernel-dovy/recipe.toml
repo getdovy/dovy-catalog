@@ -1,16 +1,16 @@
 name = "kernel-dovy"
 description = "Debian's backports kernel tuned for performance, with sched_ext patches"
 kind = "upstream-binary"
-version = "7.3.4"
+version = "7.3.8"
 maintainer = "hmwassim"
 debian = [13]
 secure-boot = "unsigned-kernel"
 packages = ["libelf1t64"]
 
 [[source]]
-url = "https://github.com/getdovy/dovy-kernel/releases/download/v7.3.4/linux-image_amd64.deb"
-sha256 = "23cf2e2222a74183d7d49e10e807f6b52799ce0e5d34f2053005964f1a949646"
+url = "https://github.com/getdovy/dovy-kernel/releases/download/v7.3.8/linux-image_amd64.deb"
+sha256 = "565875eb2e1e671761e5c1fe0a4469d78346ee5de03cfdc27d399db4118d63bc"
 
 [[source]]
-url = "https://github.com/getdovy/dovy-kernel/releases/download/v7.3.4/linux-headers_amd64.deb"
-sha256 = "1abacc0f19097cce8d291187364fb82a275d3fcaf780ff4d773fb3bb8c2d4575"
+url = "https://github.com/getdovy/dovy-kernel/releases/download/v7.3.8/linux-headers_amd64.deb"
+sha256 = "c8b5a922653728bb6499da4f5cd94ad82ce96c263e405930c62ce6aa58c2b581"
