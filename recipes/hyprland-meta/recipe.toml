@@ -2,13 +2,13 @@ name = "hyprland-meta"
 description = "Hyprland desktop: bar, notifications, file manager, terminal and everyday apps"
 kind = "bundle"
 version = "1"
-revision = 3
+revision = 4
 maintainer = "hmwassim"
 debian = [13]
 members = ["hyprland", "waybar", "kitty", "fonts-noto", "fonts-nerd-symbols", "config-pipewire"]
 packages = [
   "seatd",
-  "mako-notifier", "libnotify-bin", "fuzzel", "lxpolkit", "wl-clipboard", "grim", "flameshot",
+  "mako-notifier", "libnotify-bin", "fuzzel", "lxpolkit", "wl-clipboard", "grim", "slurp", "swappy",
   "xdg-desktop-portal-gtk", "qt6-wayland", "qtwayland5", "brightnessctl", "playerctl",
   "network-manager-applet", "nm-connection-editor", "blueman", "pavucontrol",
   "xdg-user-dirs", "gnome-keyring", "libpam-gnome-keyring",
