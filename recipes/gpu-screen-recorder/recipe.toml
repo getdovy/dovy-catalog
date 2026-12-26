@@ -1,15 +1,15 @@
 name = "gpu-screen-recorder"
 description = "Screen recorder using the GPU's video encoder"
 kind = "upstream-build"
-version = "6.2.3"
+version = "6.2.4"
 maintainer = "hmwassim"
 debian = [13]
 build-depends = ["meson", "pkgconf", "libavcodec-dev", "libavformat-dev", "libavutil-dev", "libavfilter-dev", "libswresample-dev", "libx11-dev", "libxcomposite-dev", "libxrandr-dev", "libxfixes-dev", "libxdamage-dev", "libpulse-dev", "libva-dev", "libdrm-dev", "libwayland-dev", "libdbus-1-dev", "libcap-dev", "libpipewire-0.3-dev", "libspa-0.2-dev", "libgl-dev", "libegl-dev", "libvulkan-dev"]
 packages = ["libcap2-bin", "libavcodec61", "libavformat61", "libavfilter10", "libpulse0", "libva2", "libpipewire-0.3-0t64", "libvulkan1", "libwayland-egl1", "libxcomposite1", "libxdamage1", "libxrandr2"]
 
 [[source]]
-url = "https://dec05eba.com/snapshot/gpu-screen-recorder.git.6.2.3.tar.gz"
-sha256 = "f5e022d919066d573da09a522c4cd42ba4f8b577602617d80347fc4769644392"
+url = "https://dec05eba.com/snapshot/gpu-screen-recorder.git.6.2.4.tar.gz"
+sha256 = "7074961abcfaea2bd2b21ddfd495525182b27c2d824eb93207b642a4f5b0fd2b"
 
 # Set here instead of by the build. Without it, recording a monitor on
 # Wayland asks for the password each time.
