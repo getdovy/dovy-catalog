@@ -2,6 +2,7 @@ name = "config-network"
 description = "DNS through systemd-resolved, time servers and VPN plugins"
 kind = "setup"
 version = "1"
+revision = 2
 maintainer = "hmwassim"
 debian = [13]
 packages = ["systemd-resolved", "systemd-timesyncd", "network-manager-openvpn", "network-manager-openconnect", "network-manager-config-connectivity-debian"]
@@ -30,14 +31,28 @@ content = """
 NTP=time.cloudflare.com 0.debian.pool.ntp.org 1.debian.pool.ntp.org 2.debian.pool.ntp.org 3.debian.pool.ntp.org
 """
 
-# resolv.conf points at resolved before it has servers: restart both, then
-# wait until names resolve.
+# resolv.conf points at resolved before the files above are in place: it gets
+# the current servers for that time, so packages that download still can. Then
+# restart both and wait until names resolve.
 [scripts]
+preinst = """
+#!/bin/sh
+set -e
+[ -d /run/systemd/system ] || exit 0
+if ! systemctl -q is-active systemd-resolved; then
+	servers=$(awk '$1 == "nameserver" { printf "%s ", $2 }' /etc/resolv.conf 2>/dev/null || true)
+	if [ -n "$servers" ]; then
+		mkdir -p /run/systemd/resolved.conf.d
+		printf '[Resolve]\\nDNS=%s\\n' "$servers" > /run/systemd/resolved.conf.d/dovy-install.conf
+	fi
+fi
+"""
 postinst = """
 #!/bin/sh
 set -e
 [ "$1" = configure ] || exit 0
 [ -d /run/systemd/system ] || exit 0
+rm -f /run/systemd/resolved.conf.d/dovy-install.conf
 systemctl try-restart systemd-resolved systemd-timesyncd || true
 systemctl try-reload-or-restart NetworkManager || true
 i=0
