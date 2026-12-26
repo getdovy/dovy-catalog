@@ -1,10 +1,10 @@
 name = "spotifast"
 description = "Spotify client"
 kind = "upstream-binary"
-version = "0.17.3"
+version = "0.19.0"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/crmne/spotifast/releases/download/v0.17.3/spotifast_0.17.3_amd64.deb"
-sha256 = "08a78544537e7e66c960789867a33144bcac56e9f2ccb817920211ebb18cbef7"
+url = "https://github.com/crmne/spotifast/releases/download/v0.19.0/spotifast_0.19.0_amd64.deb"
+sha256 = "8d1aac6f191cf1fb09e37337de677d6fc0f05d50ff2f97e6bc279e3118bbbbfc"
