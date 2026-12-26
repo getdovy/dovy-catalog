@@ -1,10 +1,10 @@
 name = "headscale"
 description = "Self-hosted Tailscale control server"
 kind = "upstream-binary"
-version = "0.29.8"
+version = "0.29.9"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/juanfont/headscale/releases/download/v0.29.8/headscale_0.29.8_linux_amd64.deb"
-sha256 = "11033dcbf681ff0d143fa1f4f9360ac69fe87d52e09228d4bd51c5d68577be50"
+url = "https://github.com/juanfont/headscale/releases/download/v0.29.9/headscale_0.29.9_linux_amd64.deb"
+sha256 = "cfda760efbbc2d619e02a4054a9eca5ac52797acb7120a0845d43535e816e0b5"
