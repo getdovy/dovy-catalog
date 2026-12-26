@@ -1,0 +1,8 @@
+name = "wayland-backports"
+description = "Wayland's server library from Debian backports, for newer compositors"
+kind = "setup"
+version = "1"
+maintainer = "hmwassim"
+debian = [13]
+backports = true
+packages = ["libwayland-server0"]
