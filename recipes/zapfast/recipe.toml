@@ -1,10 +1,10 @@
 name = "zapfast"
 description = "WhatsApp desktop client"
 kind = "upstream-binary"
-version = "0.21.3"
+version = "0.22.2"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/crmne/zapfast/releases/download/v0.21.3/zapfast_0.21.3_amd64.deb"
-sha256 = "753f20f281c729620576f3f6d4710470cd897cc97f4f8f90d5f8e2d74f53d95c"
+url = "https://github.com/crmne/zapfast/releases/download/v0.22.2/zapfast_0.22.2_amd64.deb"
+sha256 = "0ba29e26d2f2b4c3dbc06d700583568153fd2e8a350b0329dbfc8a245b92d4e3"
