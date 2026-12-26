@@ -1,0 +1,43 @@
+name = "niri"
+description = "Scrollable-tiling Wayland compositor"
+kind = "upstream-build"
+# Debian has no niri. Built with Debian 13's Rust and libraries.
+# xwayland-satellite, which niri starts for X11 apps, is not in Debian
+# either and has no other use here: it comes with it.
+version = "26.04"
+maintainer = "hmwassim"
+debian = [13]
+network = "cargo downloads the crates and the Smithay commit Cargo.lock pins (--locked)"
+build-depends = [
+	"cargo", "rustc", "clang", "pkgconf", "libdisplay-info-dev", "libegl-dev", "libgbm-dev",
+	"libinput-dev", "libpango1.0-dev", "libpipewire-0.3-dev", "libpixman-1-dev", "libseat-dev",
+	"libsystemd-dev", "libudev-dev", "libwayland-dev", "libxcb1-dev", "libxcb-cursor-dev",
+	"libxkbcommon-dev",
+]
+# Loaded at run time, so no build links them: Wayland's server library,
+# EGL and the Mesa drivers. Xwayland runs X11 apps.
+# alacritty, fuzzel and swaylock are the default config's terminal,
+# launcher and screen locker; polkitd answers apps asking for permission.
+# The portals: gtk for file dialogs, wlr (it picks a monitor with slurp)
+# for screen sharing, gnome-keyring for passwords. niri's own choice,
+# xdg-desktop-portal-gnome, brings GNOME Shell and Nautilus: see user-notes.
+# Then the libraries niri and xwayland-satellite link.
+packages = [
+	"libwayland-server0", "libegl1", "libgles2", "libgl1-mesa-dri", "xwayland",
+	"alacritty", "fuzzel", "swaylock", "polkitd",
+	"xdg-desktop-portal", "xdg-desktop-portal-gtk", "xdg-desktop-portal-wlr", "slurp", "gnome-keyring",
+	"libcairo2", "libdisplay-info2", "libgbm1", "libinput10", "libpango-1.0-0", "libpangocairo-1.0-0",
+	"libpipewire-0.3-0t64", "libpixman-1-0", "libseat1", "libxcb1", "libxcb-cursor0", "libxkbcommon0",
+]
+# wlr shares whole monitors only. GNOME's portal, used once installed, also
+# shares single windows; without its recommended packages it brings Nautilus
+# but not GNOME Shell.
+user-notes = "sudo apt install --no-install-recommends xdg-desktop-portal-gnome"
+
+[[source]]
+url = "https://github.com/niri-wm/niri/archive/refs/tags/v26.04.tar.gz"
+sha256 = "134c602d8e0d53413a52d6cd58f9ce7e79a07d03288ee0a51ba1abd5db1b1ad9"
+
+[[source]]
+url = "https://github.com/Supreeeme/xwayland-satellite/archive/refs/tags/v0.8.3.tar.gz"
+sha256 = "8b32873d7d740143ce9efa3cfb43c17d0176b89d2e8ffaa497db709f154fc478"
