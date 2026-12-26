@@ -1,18 +1,18 @@
 name = "neovim"
 description = "Vim-based text editor"
 kind = "upstream-binary"
-version = "0.12.7"
+version = "0.13.0"
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["neovim"]
 
 [[source]]
-url = "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-linux-x86_64.tar.gz"
-sha256 = "bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12"
+url = "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz"
+sha256 = "c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0"
 
 [install]
 "/usr/lib/neovim" = "nvim-linux-x86_64"
-"/usr/share/applications/nvim.desktop" = "nvim-linux-x86_64/share/applications/nvim.desktop"
+"/usr/share/applications/org.neovim.nvim.desktop" = "nvim-linux-x86_64/share/applications/org.neovim.nvim.desktop"
 "/usr/share/icons/hicolor/128x128/apps/nvim.png" = "nvim-linux-x86_64/share/icons/hicolor/128x128/apps/nvim.png"
 "/usr/share/man/man1/nvim.1" = "nvim-linux-x86_64/share/man/man1/nvim.1"
 
