@@ -1,13 +1,13 @@
 name = "tigerbeetle"
 description = "Financial transactions database"
 kind = "upstream-binary"
-version = "0.18.1"
+version = "0.18.2"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/tigerbeetle/tigerbeetle/releases/download/0.18.1/tigerbeetle-x86_64-linux.zip"
-sha256 = "9e8f2cd6e0e4b80a846caf73ec3e881cc3dae92f1196e136caab358124d29a49"
+url = "https://github.com/tigerbeetle/tigerbeetle/releases/download/0.18.2/tigerbeetle-x86_64-linux.zip"
+sha256 = "96b2ae5a306d6df8972b8c28b701d5384573c049c30d2e6d77641b8e33634aca"
 
 [install]
 "/usr/bin/tigerbeetle" = "tigerbeetle"

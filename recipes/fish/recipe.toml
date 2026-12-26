@@ -1,15 +1,15 @@
 name = "fish"
 description = "Friendly interactive shell"
 kind = "upstream-binary"
-version = "4.9.3"
+version = "4.10.0"
 maintainer = "hmwassim"
 debian = [13]
 replaces = ["fish"]
 
 # fish 4 is one binary with its own functions and completions.
 [[source]]
-url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3-linux-x86_64.tar.xz"
-sha256 = "8f643d10ad1abb0ef7072764c01ceb5cf61b2d373fda400cf60f0bad69b7e095"
+url = "https://github.com/fish-shell/fish-shell/releases/download/4.10.0/fish-4.10.0-linux-x86_64.tar.xz"
+sha256 = "94536e26ee0edfc849ca6fa51dd43250365d3f26f17340a1d54af1749c8ffae6"
 
 [install]
 "/usr/bin/fish" = "fish"

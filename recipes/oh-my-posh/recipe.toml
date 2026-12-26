@@ -1,13 +1,13 @@
 name = "oh-my-posh"
 description = "Prompt theme engine for any shell"
 kind = "upstream-binary"
-version = "33.4.2"
+version = "33.5.1"
 maintainer = "hmwassim"
 debian = [13]
 
 [[source]]
-url = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v33.4.2/posh-linux-amd64"
-sha256 = "87817a0cdc77ebb8d037784bc13544966e4a3010dd4f18ebf0ebcb306e284aa2"
+url = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v33.5.1/posh-linux-amd64"
+sha256 = "71b6c0c3425c8def6603fa40a9b270a1cf834458a70ce3a1a5e7562ec894fe82"
 
 [install]
 "/usr/bin/oh-my-posh" = "posh-linux-amd64"
